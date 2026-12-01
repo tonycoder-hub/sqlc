@@ -2577,6 +2577,7 @@
 {"name":"union_tag","args":[{"type":"union"}],"returns":"any"}
 {"name":"union_value","args":[{"type":"any","mode":"v"}],"returns":"union"}
 {"name":"unpivot_list","args":[{"type":"any","mode":"v"}],"returns":"list"}
+{"name":"unnest","args":[{"type":"anyarray"}],"returns":"anyelement"}
 {"name":"upper","args":[{"type":"varchar"}],"returns":"varchar"}
 {"name":"url_decode","args":[{"type":"varchar"}],"returns":"varchar"}
 {"name":"url_encode","args":[{"type":"varchar"}],"returns":"varchar"}

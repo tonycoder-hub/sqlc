@@ -122,6 +122,11 @@ func (a *analyzer) bindRangeFunction(rf *ast.RangeFunction) (scopeRel, error) {
 		col.TypeOID, col.NotNull = p.ReturnTypeOID, !p.ReturnNullable
 	}
 	rel.cols = []core.ClassColumn{col}
+	// "unnest(items) AS u(it)" names the relation u and the column it.
+	// Without a column list the relation alias is the column name.
+	if rf.Alias != nil {
+		renameColumns(&rel, rf.Alias.Colnames)
+	}
 	return rel, nil
 }
 
